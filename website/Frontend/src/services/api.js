@@ -16,7 +16,36 @@ export const fetchPredict = async (pincode) => {
   const response = await axios.get(`${API_BASE_URL}/predict/${pincode}`);
   return response.data;
 };
-export const getCityAQI = async (cityName) => {
-  const response = await axios.get(`${API_BASE_URL}/city/${cityName}`);
+
+export const getCurrentAQI = async (cityName) => {
+  const response = await axios.get(`${API_BASE_URL}/aqi/current`, {
+    params: { city: cityName }
+  });
+  return response.data;
+};
+
+export const getForecast = async (cityName, days = 7) => {
+  const response = await axios.get(`${API_BASE_URL}/aqi/forecast`, {
+    params: { city: cityName, days }
+  });
+  return response.data;
+};
+
+export const getHistoricalData = async (cityName, startDate, endDate) => {
+  const response = await axios.get(`${API_BASE_URL}/aqi/historical`, {
+    params: { city: cityName, start: startDate, end: endDate }
+  });
+  return response.data;
+};
+
+export const getCities = async () => {
+  const response = await axios.get(`${API_BASE_URL}/cities`);
+  return response.data;
+};
+
+export const getRecommendations = async (aqiValue) => {
+  const response = await axios.get(`${API_BASE_URL}/recommendations`, {
+    params: { aqi: aqiValue }
+  });
   return response.data;
 };
