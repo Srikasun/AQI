@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { getCityAQI } from '../services/api';
+import { getCurrentAQI } from '../services/api';
 import { Line } from 'react-chartjs-2';
 
 const CityDetail = () => {
@@ -9,8 +9,8 @@ const CityDetail = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await getCityAQI(cityName);
-      setAqi(res.data);
+      const res = await getCurrentAQI(cityName);
+      setAqi(res);
     };
     fetchData();
   }, [cityName]);
@@ -22,8 +22,10 @@ const CityDetail = () => {
       <h1 className="text-2xl font-bold mb-4">{cityName} - AQI Details</h1>
       <div className="bg-white rounded p-4 shadow-md">
         <p>AQI: {aqi.aqi}</p>
-        <p>Dominant Pollutant: {aqi.dominentpol}</p>
-        <p>Time: {aqi.time?.s}</p>
+        <p>Category: {aqi.category}</p>
+        <p>PM2.5: {aqi.pm25}</p>
+        <p>PM10: {aqi.pm10}</p>
+        <p>Time: {new Date(aqi.timestamp).toLocaleString()}</p>
       </div>
     </div>
   );
