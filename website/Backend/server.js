@@ -6,6 +6,7 @@ const multer = require('multer');
 const fs = require('fs');
 const csv = require('csv-parser');
 const { PythonShell } = require('python-shell');
+const path = require('path');
 
 const app = express();
 app.use(cors());
@@ -76,8 +77,9 @@ const City = mongoose.model('City', citySchema);
 const upload = multer({ dest: 'uploads/' });
 
 const seedData = async () => {
+  await AQI.deleteMany({});
   if ((await AQI.countDocuments()) === 0) {
-    const dataPath = '../data/processed_data/final_ml_dataset.csv';
+    const dataPath = '../../data/processed_data/final_ml_dataset.csv';
     if (fs.existsSync(dataPath)) {
       fs.createReadStream(dataPath)
         .pipe(csv())
@@ -90,19 +92,23 @@ const seedData = async () => {
           Longitude: Number(data.Longitude),
         }))
         .on('end', () => console.log('[OK] Seeded AQI data'));
+    } else {
+      console.log('[WARNING] AQI data file not found at:', dataPath);
     }
   }
   if ((await Pincode.countDocuments()) === 0) {
-    const pincodeDataPath = '../data/processed_data/States_pincode.csv';
+    const pincodeDataPath = '../../data/processed_data/States_pincode.csv';
     if (fs.existsSync(pincodeDataPath)) {
       fs.createReadStream(pincodeDataPath)
         .pipe(csv())
         .on('data', (data) => Pincode.create(data))
         .on('end', () => console.log('[OK] Seeded Pincode data'));
+    } else {
+      console.log('[WARNING] Pincode data file not found at:', pincodeDataPath);
     }
   }
   if ((await City.countDocuments()) === 0) {
-    const citiesPath = '../website/Frontend/public/cities.json';
+    const citiesPath = '../Frontend/public/cities.json';
     if (fs.existsSync(citiesPath)) {
       const citiesData = JSON.parse(fs.readFileSync(citiesPath, 'utf8'));
       await City.insertMany(citiesData);
@@ -122,7 +128,8 @@ app.get('/api/aqi/all', async (req, res) => {
   }
 });
 
-app.get('/api/aqi/:pincode', async (req, res) => {
+app.get('/api/aqi/pincode/:pincode', async (req, res) => {
+  console.log('AQI by pincode requested –', req.params.pincode);
   try {
     const data = await AQI.findOne({ Pincode: Number(req.params.pincode) }).lean();
     res.json(data || { error: 'No data found' });
@@ -184,6 +191,7 @@ app.get('/api/predict/:pincode', async (req, res) => {
 });
 
 app.get('/api/aqi/current', async (req, res) => {
+  console.log('Current AQI requested – city:', req.query.city);
   try {
     const cityName = req.query.city;
     if (!cityName) {
@@ -227,6 +235,7 @@ app.get('/api/aqi/current', async (req, res) => {
 });
 
 app.get('/api/aqi/forecast', async (req, res) => {
+  console.log('Forecast requested – city:', req.query.city, 'days:', req.query.days);
   try {
     const cityName = req.query.city;
     const days = parseInt(req.query.days) || 3;
@@ -262,16 +271,28 @@ app.get('/api/aqi/forecast', async (req, res) => {
     };
 
     const options = {
-      scriptPath: '../models',
+      scriptPath: path.join(__dirname, '../../models'),
+      pythonPath: 'C:/Python313/python.exe',
+      pythonOptions: ['-u'], // unbuffered stdout
       args: [JSON.stringify(forecastInput), days.toString()],
     };
 
     PythonShell.run('forecast.py', options, (err, results) => {
+      console.log('Forecast callback – err:', err, 'results:', results);
       if (err) {
         console.error('Forecast error:', err);
         return res.status(500).json({ error: 'Forecast generation failed' });
       }
-      res.json(JSON.parse(results[0]));
+      if (!results || !results.length) {
+        console.error('Forecast script returned no output');
+        return res.status(500).json({ error: 'No output from forecast script' });
+      }
+      try {
+        return res.json(JSON.parse(results[0]));
+      } catch (parseErr) {
+        console.error('Invalid JSON from script:', parseErr, results[0]);
+        return res.status(500).json({ error: 'Invalid JSON from forecast script' });
+      }
     });
   } catch (err) {
     console.error('Forecast error:', err);

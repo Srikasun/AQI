@@ -8,84 +8,84 @@
   },
   {
     "name": "Mumbai",
-    "state": "Maharashtra",
+    "state": "Mumbai",
     "coordinates": { "lat": 19.0760, "lng": 72.8777 },
     "timezone": "Asia/Kolkata",
     "population": 12400000
   },
   {
     "name": "Bangalore",
-    "state": "Karnataka",
+    "state": "Bangalore",
     "coordinates": { "lat": 12.9716, "lng": 77.5946 },
     "timezone": "Asia/Kolkata",
     "population": 8400000
   },
   {
     "name": "Chennai",
-    "state": "Tamil Nadu",
+    "state": "Chennai",
     "coordinates": { "lat": 13.0827, "lng": 80.2707 },
     "timezone": "Asia/Kolkata",
     "population": 7100000
   },
   {
     "name": "Kolkata",
-    "state": "West Bengal",
+    "state": "Kolkata",
     "coordinates": { "lat": 22.5726, "lng": 88.3639 },
     "timezone": "Asia/Kolkata",
     "population": 4500000
   },
   {
     "name": "Pune",
-    "state": "Maharashtra",
+    "state": "Pune",
     "coordinates": { "lat": 18.5204, "lng": 73.8567 },
     "timezone": "Asia/Kolkata",
     "population": 3100000
   },
   {
     "name": "Hyderabad",
-    "state": "Telangana",
+    "state": "Hyderabad",
     "coordinates": { "lat": 17.3850, "lng": 78.4867 },
     "timezone": "Asia/Kolkata",
     "population": 6800000
   },
   {
     "name": "Ahmedabad",
-    "state": "Gujarat",
+    "state": "Ahmedabad",
     "coordinates": { "lat": 23.0225, "lng": 72.5714 },
     "timezone": "Asia/Kolkata",
     "population": 5500000
   },
   {
     "name": "Jaipur",
-    "state": "Rajasthan",
+    "state": "Jaipur",
     "coordinates": { "lat": 26.9124, "lng": 75.7873 },
     "timezone": "Asia/Kolkata",
     "population": 3000000
   },
   {
     "name": "Lucknow",
-    "state": "Uttar Pradesh",
+    "state": "Lucknow",
     "coordinates": { "lat": 26.8467, "lng": 80.9462 },
     "timezone": "Asia/Kolkata",
     "population": 2800000
   },
   {
     "name": "Kanpur",
-    "state": "Uttar Pradesh",
+    "state": "Kanpur",
     "coordinates": { "lat": 26.4499, "lng": 80.3319 },
     "timezone": "Asia/Kolkata",
     "population": 2700000
   },
   {
     "name": "Varanasi",
-    "state": "Uttar Pradesh",
+    "state": "Varanasi",
     "coordinates": { "lat": 25.3176, "lng": 82.9739 },
     "timezone": "Asia/Kolkata",
     "population": 1200000
   },
   {
     "name": "Patna",
-    "state": "Bihar",
+    "state": "Patna",
     "coordinates": { "lat": 25.5941, "lng": 85.1376 },
     "timezone": "Asia/Kolkata",
     "population": 1700000

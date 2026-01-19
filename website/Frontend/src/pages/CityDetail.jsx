@@ -10,7 +10,7 @@ const CityDetail = () => {
   useEffect(() => {
     const fetchData = async () => {
       const res = await getCurrentAQI(cityName);
-      setAqi(res.data);
+      setAqi(res);
     };
     fetchData();
   }, [cityName]);
@@ -22,8 +22,10 @@ const CityDetail = () => {
       <h1 className="text-2xl font-bold mb-4">{cityName} - AQI Details</h1>
       <div className="bg-white rounded p-4 shadow-md">
         <p>AQI: {aqi.aqi}</p>
-        <p>Dominant Pollutant: {aqi.dominentpol}</p>
-        <p>Time: {aqi.time?.s}</p>
+        <p>Category: {aqi.category}</p>
+        <p>PM2.5: {aqi.pm25}</p>
+        <p>PM10: {aqi.pm10}</p>
+        <p>Time: {new Date(aqi.timestamp).toLocaleString()}</p>
       </div>
     </div>
   );

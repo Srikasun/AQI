@@ -175,10 +175,19 @@ def get_aqi_category(aqi):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        input_data = json.loads(sys.argv[1])
-        days = int(sys.argv[2]) if len(sys.argv) > 2 else 7
-        result = generate_forecast(input_data, days)
-        print(json.dumps(result))
+        try:
+            input_data = json.loads(sys.argv[1])
+            days = int(sys.argv[2]) if len(sys.argv) > 2 else 7
+            
+            if not isinstance(input_data, dict):
+                raise ValueError(f"Expected dict, got {type(input_data)}: {input_data}")
+            
+            result = generate_forecast(input_data, days)
+            print(json.dumps(result))
+        except json.JSONDecodeError as e:
+            print(json.dumps({'error': f'JSON parsing error: {str(e)}'}))
+        except Exception as e:
+            print(json.dumps({'error': f'Error: {str(e)}'}), file=sys.stderr)
     else:
         sample_data = {
             'city': 'Delhi',
