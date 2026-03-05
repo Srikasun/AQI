@@ -26,7 +26,8 @@ export const getCurrentAQI = async (cityName) => {
 
 export const getForecast = async (cityName, days = 7) => {
   const response = await axios.get(`${API_BASE_URL}/aqi/forecast`, {
-    params: { city: cityName, days }
+    params: { city: cityName, days },
+    timeout: 60000  // 60 second timeout
   });
   return response.data;
 };

@@ -270,28 +270,52 @@ app.get('/api/aqi/forecast', async (req, res) => {
       Ozone: aqiData.Ozone
     };
 
+    // Use stdin mode to avoid Windows command-line escaping issues
     const options = {
+      mode: 'json',
       scriptPath: path.join(__dirname, '../../models'),
-      pythonPath: 'C:/Python313/python.exe',
-      pythonOptions: ['-u'], // unbuffered stdout
-      args: [JSON.stringify(forecastInput), days.toString()],
+      pythonPath: 'python',
     };
 
-    PythonShell.run('forecast.py', options, (err, results) => {
-      console.log('Forecast callback – err:', err, 'results:', results);
+    console.log('Running forecast script with stdin mode');
+    console.log('Forecast input:', forecastInput);
+    
+    const pyshell = new PythonShell('forecast_api.py', options);
+    
+    let output = '';
+    
+    pyshell.on('message', (message) => {
+      console.log('Python output:', message);
+      output = message;
+    });
+    
+    pyshell.on('error', (err) => {
+      console.error('Python error:', err);
+    });
+    
+    // Send input data BEFORE ending
+    pyshell.send({
+      city_data: forecastInput,
+      days: days
+    });
+    
+    pyshell.end((err) => {
       if (err) {
         console.error('Forecast error:', err);
-        return res.status(500).json({ error: 'Forecast generation failed' });
+        return res.status(500).json({ error: 'Forecast generation failed', details: err.message });
       }
-      if (!results || !results.length) {
-        console.error('Forecast script returned no output');
+      
+      if (!output) {
+        console.error('No output from forecast script');
         return res.status(500).json({ error: 'No output from forecast script' });
       }
+      
       try {
-        return res.json(JSON.parse(results[0]));
+        console.log('Forecast completed successfully');
+        return res.json(output);
       } catch (parseErr) {
-        console.error('Invalid JSON from script:', parseErr, results[0]);
-        return res.status(500).json({ error: 'Invalid JSON from forecast script' });
+        console.error('Invalid response:', parseErr);
+        return res.status(500).json({ error: 'Invalid response from forecast script' });
       }
     });
   } catch (err) {

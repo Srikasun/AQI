@@ -1,0 +1,49 @@
+{
+  "training_date": "2026-03-04T21:39:02.425571",
+  "dataset_size": 30,
+  "models": {
+    "random_forest_pm25": {
+      "rmse": 10.892933512144483,
+      "r2_score": 0.8774847697470312,
+      "mae": 8.895833333333334,
+      "features": [
+        "AOD",
+        "RH",
+        "WS",
+        "T_MERRA",
+        "RH_MERRA",
+        "WS_MERRA",
+        "BP",
+        "Month",
+        "Weekday"
+      ]
+    },
+    "random_forest_pm10": {
+      "rmse": 17.64925186799701,
+      "r2_score": 0.893739252202637,
+      "mae": 13.794166666666632,
+      "features": [
+        "AOD",
+        "RH",
+        "WS",
+        "T_MERRA",
+        "RH_MERRA",
+        "WS_MERRA",
+        "BP",
+        "Month",
+        "Weekday"
+      ]
+    },
+    "kmeans": {
+      "n_clusters": 5,
+      "features": [
+        "PM2_5",
+        "PM10",
+        "NO2",
+        "SO2",
+        "CO",
+        "Ozone"
+      ]
+    }
+  }
+}

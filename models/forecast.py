@@ -16,6 +16,14 @@ try:
 except ImportError:
     PROPHET_AVAILABLE = False
 
+# Fix for Keras 3.x compatibility
+import tensorflow as tf
+if hasattr(tf.keras, 'saving'):
+    tf.keras.saving.get_custom_objects().update({
+        'mse': tf.keras.losses.MeanSquaredError(),
+        'mae': tf.keras.losses.MeanAbsoluteError()
+    })
+
 def generate_forecast(city_data, days=7):
     """
     Generate AQI forecast for the specified number of days
@@ -32,7 +40,14 @@ def generate_forecast(city_data, days=7):
     
     try:
         if KERAS_AVAILABLE:
-            lstm_model = keras.models.load_model('lstm_model.h5')
+            # Try new format first, then old format
+            try:
+                lstm_model = keras.models.load_model('lstm_model.keras')
+            except:
+                lstm_model = keras.models.load_model('lstm_model.h5', compile=False)
+                # Recompile with correct metrics
+                lstm_model.compile(optimizer='adam', loss='mse', metrics=['mae'])
+            
             scaler = joblib.load('lstm_scaler.joblib')
             
             recent_data = np.array([

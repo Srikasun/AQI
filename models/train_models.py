@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import os
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.cluster import KMeans
 from sklearn.model_selection import train_test_split
@@ -29,7 +30,19 @@ print("=" * 60)
 print("Air Quality Prediction - ML Model Training")
 print("=" * 60)
 
-DATA_PATH = '../data/processed_data/final_ml_dataset.csv'
+DATA_PATH = 'data/processed_data/final_ml_dataset.csv'
+# Check if augmented data exists
+import os
+augmented_path = 'data/processed_data/augmented_dataset.csv'
+if os.path.exists(augmented_path):
+    DATA_PATH = augmented_path
+    print("Using augmented dataset for better accuracy!")
+elif not os.path.exists(DATA_PATH):
+    DATA_PATH = '../data/processed_data/final_ml_dataset.csv'
+    if os.path.exists('../data/processed_data/augmented_dataset.csv'):
+        DATA_PATH = '../data/processed_data/augmented_dataset.csv'
+        print("Using augmented dataset for better accuracy!")
+
 MODELS_PATH = './'
 
 print(f"\nLoading data from: {DATA_PATH}")
